@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feather &amp; Fury: Thanksgiving Dash</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b45309'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <div id="stage-frame">
+      <canvas id="game-canvas" width="1280" height="720" aria-label="Feather and Fury Thanksgiving Dash game canvas"></canvas>
+
+      <div id="top-controls" aria-label="Quick controls">
+        <button id="btn-mute" class="icon-btn" type="button" title="Toggle Sound (M)">Sound: ON</button>
+        <button id="btn-pause" class="icon-btn" type="button" title="Pause Game (P)" hidden>Pause</button>
+      </div>
+
+      <section id="screen-title" class="overlay-card" aria-label="Title screen">
+        <div class="plaque-ribbon">HARVEST ESCAPE ARCADE</div>
+        <h1 class="game-title">Feather &amp; Fury</h1>
+        <p class="game-subtitle">Thanksgiving Dash</p>
+        <p class="title-tagline">Outrun Farmer Greaves from the Barnyard through the Kitchen Gauntlet to the Pine Sanctuary!</p>
+
+        <div class="controls-grid">
+          <div class="ctrl-chip"><div class="kbd-row"><kbd>A</kbd><kbd>D</kbd> / <kbd>&larr;</kbd><kbd>&rarr;</kbd></div><span>Steer &amp; Outrun</span></div>
+          <div class="ctrl-chip"><div class="kbd-row"><kbd>W</kbd> / <kbd>&uarr;</kbd></div><span>Jump &amp; Double Flap</span></div>
+          <div class="ctrl-chip"><div class="kbd-row"><kbd>S</kbd> / <kbd>Shift</kbd></div><span>Duck &amp; Hide in Cover</span></div>
+          <div class="ctrl-chip"><div class="kbd-row"><kbd>Space</kbd></div><span>Feather Dash</span></div>
+          <div class="ctrl-chip"><div class="kbd-row"><kbd>Left Click</kbd></div><span>Toss Decoy Cob (Parry!)</span></div>
+          <div class="ctrl-chip"><div class="kbd-row"><kbd>P</kbd> / <kbd>M</kbd></div><span>Pause / Sound</span></div>
+        </div>
+
+        <div class="title-actions">
+          <button id="btn-play" class="primary-btn" type="button">ESCAPE NOW</button>
+          <div class="best-badge">Best Score: <strong id="title-best-score">0</strong></div>
+        </div>
+      </section>
+
+      <section id="screen-pause" class="overlay-card compact" hidden aria-label="Pause menu">
+        <h2>Paused for Breather</h2>
+        <p>Farmer Greaves is catching his breath outside the barn.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="primary-btn" type="button">RESUME RUN</button>
+          <button id="btn-pause-restart" class="secondary-btn" type="button">RESTART</button>
+        </div>
+      </section>
+
+      <section id="screen-end" class="overlay-card" hidden aria-label="Run summary">
+        <div id="end-ribbon" class="plaque-ribbon">SANCTUARY REACHED!</div>
+        <h2 id="end-heading">ESCAPED!</h2>
+        <p id="end-flavour">Pip strutted past the Moonlit Pine Gate without losing a single tail feather!</p>
+
+        <div class="stats-grid">
+          <div class="stat-box"><span>Final Score</span><strong id="stat-score">0</strong></div>
+          <div class="stat-box"><span>Distance</span><strong id="stat-distance">0 m</strong></div>
+          <div class="stat-box"><span>Decoy Parries</span><strong id="stat-parries">0</strong></div>
+          <div class="stat-box"><span>Max Combo</span><strong id="stat-combo">x1</strong></div>
+          <div class="stat-box"><span>Grade</span><strong id="stat-grade">A</strong></div>
+          <div class="stat-box"><span>Best Score</span><strong id="stat-best">0</strong></div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-restart" class="primary-btn" type="button">PLAY AGAIN</button>
+          <button id="btn-back-title" class="secondary-btn" type="button">TITLE SCREEN</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
